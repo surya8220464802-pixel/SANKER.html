@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EB Fault System</title>
+</head>
+<body>
+
+<h2>EB Office Details</h2>
+EB Office No: <input type="text" id="office"><br>
+EB Officer No: <input type="text" id="officer"><br>
+<button onclick="saveOffice()">Save</button>
+
+<h2>User Address</h2>
+Pole No: <input type="text" id="pole"><br>
+BE No: <input type="text" id="be"><br>
+Mobile: <input type="text" id="mobile"><br>
+<button onclick="saveUser()">Save</button>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase.js"></script>
+<script>
+var firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+  projectId: "YOUR_PROJECT_ID"
+};
+firebase.initializeApp(firebaseConfig);
+
+function saveOffice(){
+  firebase.database().ref("EB_Office").set({
+    office_number: document.getElementById("office").value,
+    officer_number: document.getElementById("officer").value
+  });
+  alert("EB Office Saved");
+}
+
+function saveUser(){
+  firebase.database().ref("User").set({
+    pole_no: document.getElementById("pole").value,
+    be_no: document.getElementById("be").value,
+    mobile: document.getElementById("mobile").value
+  });
+  alert("User Saved");
+}
+</script>
+</body>
+</html>
